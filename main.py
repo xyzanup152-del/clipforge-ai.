@@ -14,6 +14,30 @@ DATA = Path(os.getenv('CLIPFORGE_DATA', '/tmp/clipforge-ai'))
 DATA.mkdir(parents=True, exist_ok=True)
 JOBS = {}
 app = FastAPI(title='CLIPFORGE AI', version='1.0.0')
+
+@app.get("/api/diagnostics")
+def diagnostics():
+    import importlib.metadata
+    import shutil
+
+    try:
+        ytdlp_version = importlib.metadata.version("yt-dlp")
+    except Exception as e:
+        ytdlp_version = str(e)
+
+    try:
+        ejs_version = importlib.metadata.version("yt-dlp-ejs")
+    except Exception as e:
+        ejs_version = "Not installed: " + str(e)
+
+    return {
+        "yt_dlp_version": ytdlp_version,
+        "yt_dlp_ejs": ejs_version,
+        "deno_available": shutil.which("deno") is not None,
+        "deno_path": shutil.which("deno"),
+        "ffmpeg_available": shutil.which("ffmpeg") is not None
+    }
+    
 app.mount('/media', StaticFiles(directory=str(DATA)), name='media')
 app.mount('/static', StaticFiles(directory=str(ROOT / 'static')), name='static')
 
