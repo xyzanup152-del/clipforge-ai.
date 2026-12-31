@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0c"><meta name="description" content="CLIPFORGE AI finds the strongest moments in your YouTube videos and turns them into short-form clips.">
+<title>CLIPFORGE AI — Video Intelligence Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>CLIPFORGE<span class="brand-ai">AI</span><small>VIDEO INTELLIGENCE</small></span></a>
+ <div class="side-label">WORKSPACE</div>
+ <a class="nav active" href="#studio"><span>◈</span> Clip Studio</a>
+ <a class="nav" href="#results"><span>▣</span> My Clips</a>
+ <a class="nav" href="#caption-lab"><span>✳</span> Caption Lab</a>
+ <div class="side-bottom"><div class="status-card"><span class="pulse"></span><div><b>AI ENGINE</b><small id="engineStatus">Checking connection…</small></div></div><div class="side-foot">BUILT FOR THE NEXT FRAME <span>✳</span></div></div>
+</aside>
+<main class="main" id="top">
+ <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div class="crumb">WORKSPACE <span>/</span> <b>CLIP STUDIO</b></div><div class="top-right"><span class="live-dot"></span><span>CREATOR MODE</span><div class="avatar">CF</div></div></header>
+ <section class="hero" id="studio"><div class="hero-copy"><div class="eyebrow"><span class="spark">✳</span> YOUR AI-POWERED EDITING PARTNER</div><h1>Find the moment.<br><em>Forge the clip.</em></h1><p>Turn long-form YouTube videos into scroll-stopping short content. Let AI discover the moments worth watching.</p><div class="hero-pills"><span>✦ SMART MOMENT DETECTION</span><span>◉ AUTO CAPTIONS</span><span>↗ CREATOR-READY EXPORTS</span></div></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core"><span>CF</span><b>AI</b></div><div class="float-tag tag-top">✦ MOMENT FOUND <b>94</b></div><div class="float-tag tag-bottom"><span class="wave">▂▅▃▇▅▂▆</span> ANALYZING CONTENT</div></div></section>
+ <section class="workspace-grid">
+  <div class="panel source-panel"><div class="panel-head"><div><div class="step">01 <span>— SOURCE</span></div><h2>Drop your video link</h2><p>Paste a public YouTube video URL to get started.</p></div><div class="panel-icon">↗</div></div>
+   <label class="field-label" for="youtubeUrl">YOUTUBE VIDEO URL</label><div class="url-wrap"><span class="yt-icon">▶</span><input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"><button id="pasteBtn" class="paste-btn">PASTE</button></div>
+   <div class="settings-row"><div class="setting"><label class="field-label" for="duration">CLIP LENGTH</label><div class="select-wrap"><select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select><span>⌄</span></div></div><div class="setting"><label class="field-label">DISCOVERY MODE</label><div class="mode-chip"><span class="spark">✳</span> Smart highlights</div></div></div>
+   <button class="primary-btn" id="analyzeBtn"><span class="btn-icon">✳</span><span>Analyze video</span><span class="btn-arrow">↗</span></button><div class="privacy-note">◈ Only analyze videos you own or have permission to edit.</div>
+   <div class="progress-box hidden" id="progressBox"><div class="progress-top"><b id="progressTitle">Preparing your video…</b><span class="spinner"></span></div><div class="progress-track"><i></i></div><small id="progressText">This can take a few minutes depending on video length.</small></div>
+   <div class="error-box hidden" id="errorBox"></div>
+  </div>
+  <div class="panel how-panel"><div class="step">THE PROCESS</div><h2>From long to legendary.</h2><div class="process-list"><div class="process-item"><div class="process-icon">◉</div><div><b>Understand the video</b><small>AI transcribes and understands the spoken content.</small></div></div><div class="process-item"><div class="process-icon">✧</div><div><b>Spot standout moments</b><small>Hooks, insights, reactions and compelling ideas.</small></div></div><div class="process-item"><div class="process-icon">▣</div><div><b>Make it yours</b><small>Choose framing, quality and captions before export.</small></div></div></div><div class="tip-box"><span>✦</span><div><b>Creator tip</b><small>Clear speech and a strong story help the AI find better moments.</small></div></div></div>
+ </section>
+ <section class="results-section hidden" id="results"><div class="section-heading"><div><div class="step">02 <span>— DISCOVER</span></div><h2>Your standout moments</h2><p id="resultSubtitle">AI-selected moments from your video.</p></div><div class="result-count" id="resultCount">0 MOMENTS</div></div><div class="video-source" id="videoSource"></div><div class="export-settings"><div><label class="field-label" for="aspectRatio">ASPECT RATIO</label><div class="select-wrap"><select id="aspectRatio"><option value="9:16" selected>9:16 · Vertical Shorts</option><option value="16:9">16:9 · Landscape</option><option value="1:1">1:1 · Square</option></select><span>⌄</span></div></div><div><label class="field-label" for="resolution">EXPORT QUALITY</label><div class="select-wrap"><select id="resolution"><option>2160p</option><option>1440p</option><option selected>1080p</option><option>720p</option><option>480p</option><option>360p</option></select><span>⌄</span></div></div><label class="burn-toggle"><input type="checkbox" id="burnCaptions" checked><span>Burn in subtitles</span></label></div><div class="clips-grid" id="clipsGrid"></div></section>
+ <section class="caption-section" id="caption-lab"><div class="caption-head"><div><div class="step">03 <span>— CAPTION LAB</span></div><h2>Words that stop the scroll.</h2><p>Build a caption package for your selected moment.</p></div><div class="caption-spark">✳</div></div><div class="caption-tool"><div class="caption-input"><label class="field-label" for="captionTopic">WHAT IS YOUR CLIP ABOUT?</label><textarea id="captionTopic" rows="3" placeholder="Describe the moment or select a discovered clip above…"></textarea><div class="caption-controls"><div><label class="field-label" for="captionStyle">CAPTION VIBE</label><div class="select-wrap"><select id="captionStyle"><option value="viral">Viral & catchy</option><option value="gaming / esports">Gaming / esports</option><option value="funny">Funny & playful</option><option value="professional">Professional</option><option value="motivational">Motivational</option><option value="storytelling">Storytelling</option></select><span>⌄</span></div></div><button id="captionBtn" class="secondary-btn">✳ Generate package</button></div></div><div class="caption-output" id="captionOutput"><div class="empty-caption"><div>✧</div><b>Your next great caption starts here.</b><small>Generated hooks, captions and hashtags will appear here.</small></div></div></div></section>
+ <footer><div class="brand-mini">CLIPFORGE<span>AI</span></div><span>MAKE EVERY SECOND COUNT.</span><span>v1.0 · CREATOR STUDIO</span></footer>
+</main></div>
+<script src="/static/app.js"></script>
+</body></html>
